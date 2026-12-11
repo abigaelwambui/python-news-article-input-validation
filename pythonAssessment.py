@@ -1,3 +1,4 @@
+import re
 
 #Count specific words
 def count_specific_word(string, str):
@@ -26,4 +27,20 @@ def identify_most_common_word(str):
             most_common = word
     return most_common
 
+#calculate the average word count
+def calculate_average_word_length(str):
+    if len(str) > 0:
+        words = str.split()
+        word_count = len(words)
 
+        clean_str = re.sub(r'[^a-zA-Z0-9\s]', ' ', str)
+        total_length = len(clean_str.strip())
+
+        average_len = float(total_length / word_count)
+
+    else:
+        average_len = 0
+
+    return average_len
+
+print(calculate_average_word_length("Jane is a brilliant girl!"))
