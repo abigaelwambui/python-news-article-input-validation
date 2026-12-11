@@ -33,8 +33,10 @@ def calculate_average_word_length(str):
         words = str.split()
         word_count = len(words)
 
-        clean_str = re.sub(r'[^a-zA-Z0-9\s]', ' ', str)
-        total_length = len(clean_str.strip())
+        total_length = 0
+        for word in words:
+            clean_word = re.sub(r'[^a-zA-Z0-9\s]', '', word)
+            total_length += len(clean_word)
 
         average_len = float(total_length / word_count)
 
@@ -43,4 +45,4 @@ def calculate_average_word_length(str):
 
     return average_len
 
-print(calculate_average_word_length("Jane is a brilliant girl!"))
+print(calculate_average_word_length("This is a test."))
