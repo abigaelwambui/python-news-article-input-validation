@@ -64,7 +64,7 @@ def count_sentences(str):
     # return len(sentences)
     sentences = []
 
-    for sentence in str.split("."):
+    for sentence in re.split(r'[.?]', str):
         if sentence.strip():
             sentences.append(sentence)
 
@@ -74,6 +74,5 @@ def count_sentences(str):
 # print(count_paragraphs("apple apple banana\n\nbanana banana\n\nbanana"))
 # print(count_paragraphs(""))
 
-# print(count_sentences("This is a test. This is a test."))
 
 
