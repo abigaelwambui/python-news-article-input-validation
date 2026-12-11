@@ -45,4 +45,15 @@ def calculate_average_word_length(str):
 
     return average_len
 
-print(calculate_average_word_length("This is a test."))
+#count number of paragraphs
+def count_paragraphs(str):
+    if len(str) == 0:
+        return 1
+
+    paragraphs = str.split("\n\n")
+
+    return len(paragraphs)
+
+print(count_paragraphs("This is a test.\n\nThis is only a test."))
+print(count_paragraphs("apple apple banana\n\nbanana banana\n\nbanana"))
+print(count_paragraphs(""))
