@@ -54,6 +54,26 @@ def count_paragraphs(str):
 
     return len(paragraphs)
 
-print(count_paragraphs("This is a test.\n\nThis is only a test."))
-print(count_paragraphs("apple apple banana\n\nbanana banana\n\nbanana"))
-print(count_paragraphs(""))
+#count number of sentences
+def count_sentences(str):
+    if len(str) == 0:
+        return 1
+
+    # sentences = str.split(".")
+
+    # return len(sentences)
+    sentences = []
+
+    for sentence in str.split("."):
+        if sentence.strip():
+            sentences.append(sentence)
+
+    return len(sentences)
+
+# print(count_paragraphs("This is a test.\n\nThis is only a test."))
+# print(count_paragraphs("apple apple banana\n\nbanana banana\n\nbanana"))
+# print(count_paragraphs(""))
+
+# print(count_sentences("This is a test. This is a test."))
+
+
