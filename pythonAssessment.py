@@ -3,11 +3,20 @@ import re
 #Count specific words
 def count_specific_word(string, str):
     count = 0
-    for word in string.split():
-        if word.lower().strip(".,!?;:") == str.lower():
+    # for word in string.split():
+    #     if word.lower().strip(".,!?;:") == str.lower():
+    #         count += 1
+
+    words = string.split()
+    index = 0
+    while index < len(words):
+        if words[index].lower().strip(".,!?;:") == str.lower():
             count += 1
+        index += 1
 
     return count
+
+# print(count_specific_word("apple apple banana", "apple"))
 
 #identifying the most common word
 def identify_most_common_word(str):
@@ -59,9 +68,6 @@ def count_sentences(str):
     if len(str) == 0:
         return 1
 
-    # sentences = str.split(".")
-
-    # return len(sentences)
     sentences = []
 
     for sentence in re.split(r'[.?]', str):
